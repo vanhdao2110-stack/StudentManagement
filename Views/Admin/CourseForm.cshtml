@@ -1,0 +1,73 @@
+@model CourseFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Cập nhật Môn học" : "Thêm Môn học mới";
+    var departments = ViewBag.Departments as List<SelectListItem> ?? new List<SelectListItem>();
+    var teachers = ViewBag.Teachers as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-clean">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">@ViewData["Title"]</h5>
+                <a asp-action="Courses" class="btn btn-sm btn-outline-secondary">Quay lại</a>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="@(isEdit ? "EditCourse" : "CreateCourse")" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="CourseCode" class="form-label fw-semibold"></label>
+                            <input asp-for="CourseCode" class="form-control" placeholder="VD: IT301" />
+                            <span asp-validation-for="CourseCode" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Credits" class="form-label fw-semibold"></label>
+                            <input asp-for="Credits" type="number" class="form-control" />
+                            <span asp-validation-for="Credits" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Semester" class="form-label fw-semibold"></label>
+                            <input asp-for="Semester" class="form-control" />
+                            <span asp-validation-for="Semester" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="MaxStudents" class="form-label fw-semibold"></label>
+                            <input asp-for="MaxStudents" type="number" class="form-control" />
+                            <span asp-validation-for="MaxStudents" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="DepartmentId" class="form-label fw-semibold"></label>
+                            <select asp-for="DepartmentId" asp-items="departments" class="form-select"></select>
+                            <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TeacherId" class="form-label fw-semibold"></label>
+                            <select asp-for="TeacherId" asp-items="teachers" class="form-select"></select>
+                            <span asp-validation-for="TeacherId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">Lưu môn học</button>
+                        <a asp-action="Courses" class="btn btn-light">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,68 @@
+@model List<Department>
+@{
+    ViewData["Title"] = "Quản lý Khoa";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Quản lý Khoa / Bộ môn</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card card-clean">
+            <div class="card-header bg-white fw-bold py-3">Thêm Khoa mới</div>
+            <div class="card-body">
+                <form asp-action="CreateDepartment" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mã khoa</label>
+                        <input type="text" name="code" class="form-control" placeholder="VD: DTVT" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên khoa</label>
+                        <input type="text" name="name" class="form-control" placeholder="VD: Điện tử Viễn thông" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">+ Thêm khoa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card card-clean">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Mã khoa</th>
+                            <th>Tên khoa</th>
+                            <th>Sinh viên</th>
+                            <th>Giảng viên</th>
+                            <th>Môn học</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Model)
+                        {
+                            <tr>
+                                <td><code>@d.Code</code></td>
+                                <td class="fw-semibold">@d.Name</td>
+                                <td>@d.Students.Count</td>
+                                <td>@d.Teachers.Count</td>
+                                <td>@d.Courses.Count</td>
+                                <td class="text-end">
+                                    <form asp-action="DeleteDepartment" asp-route-id="@d.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('Xóa khoa @d.Name?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,121 @@
+@model StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Kết quả học tập";
+}
+
+<div class="card card-clean mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge bg-info text-dark mb-2">Sinh viên</span>
+            <h3 class="fw-bold mb-1">@Model.Student.AppUser.FullName</h3>
+            <div class="text-muted">
+                Mã SV: <code>@Model.Student.StudentCode</code> |
+                Lớp: <strong>@Model.Student.ClassName</strong> |
+                Khoa: <strong>@Model.Student.Department.Name</strong>
+            </div>
+        </div>
+        <a asp-action="RegisterCourses" class="btn btn-primary">+ Đăng ký môn học</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Môn đã đăng ký</div>
+            <div class="fs-2 fw-bold text-primary">@Model.EnrolledCoursesCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Tín chỉ tích lũy</div>
+            <div class="fs-2 fw-bold text-success">@Model.CompletedCredits</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">GPA (Hệ 10)</div>
+            <div class="fs-2 fw-bold text-info">@(Model.Gpa10?.ToString("0.00") ?? "-")</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">GPA (Hệ 4)</div>
+            <div class="fs-2 fw-bold text-warning">@(Model.Gpa4?.ToString("0.00") ?? "-")</div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <span class="fw-bold">Bảng điểm cá nhân</span>
+        <a asp-action="ExportTranscriptCsv" class="btn btn-sm btn-outline-primary">Xuất CSV bảng điểm</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Mã môn</th>
+                    <th>Tên môn học</th>
+                    <th>TC</th>
+                    <th>Học kỳ</th>
+                    <th>Giảng viên</th>
+                    <th>Giữa kỳ</th>
+                    <th>Cuối kỳ</th>
+                    <th>Tổng kết</th>
+                    <th>Điểm chữ</th>
+                    <th>Kết quả</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Enrollments.Any())
+                {
+                    <tr>
+                        <td colspan="10" class="text-center text-muted py-4">
+                            Bạn chưa đăng ký môn học nào. Hãy vào mục <a asp-action="RegisterCourses">Đăng ký môn học</a>.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var e in Model.Enrollments)
+                    {
+                        <tr>
+                            <td><code>@e.Course.CourseCode</code></td>
+                            <td class="fw-semibold">@e.Course.Name</td>
+                            <td>@e.Course.Credits</td>
+                            <td>@e.Course.Semester</td>
+                            <td>@e.Course.Teacher.AppUser.FullName</td>
+                            <td>@(e.MidtermScore?.ToString("0.0") ?? "-")</td>
+                            <td>@(e.FinalScore?.ToString("0.0") ?? "-")</td>
+                            <td class="fw-bold">@(e.TotalScore?.ToString("0.00") ?? "-")</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(e.LetterGrade))
+                                {
+                                    <span class="badge @(e.LetterGrade == "F" ? "bg-danger" : "bg-primary")">@e.LetterGrade</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!e.TotalScore.HasValue)
+                                {
+                                    <span class="badge bg-secondary">Đang học</span>
+                                }
+                                else if (e.LetterGrade == "F")
+                                {
+                                    <span class="badge bg-danger">Học lại</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Đạt</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

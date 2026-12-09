@@ -1,0 +1,74 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-6 col-lg-5">
+        <div class="card stat-card p-4">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <span class="btec-logo-mark fs-5 d-inline-block mb-2">BTEC FPT</span>
+                    <h3 class="card-title fw-bold text-btec mb-1">Đăng nhập Hệ thống</h3>
+                    <p class="text-muted small mb-0">Cổng thông tin Quản lý Sinh viên BTEC</p>
+                </div>
+
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label fw-semibold"></label>
+                        <input asp-for="Username" class="form-control" placeholder="Nhập tên đăng nhập..." autofocus />
+                        <span asp-validation-for="Username" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <input asp-for="Password" class="form-control" placeholder="Nhập mật khẩu..." />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Đăng nhập</button>
+                </form>
+
+                <hr class="my-4" />
+
+                <div class="bg-btec-soft rounded p-3 small">
+                    <div class="fw-bold mb-2 text-btec">Tài khoản mẫu (nhấn để điền nhanh):</div>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-primary btn-sm text-start bg-white"
+                                onclick="fillLogin('admin', 'Admin@123')">
+                            <strong>Admin:</strong> <code>admin</code> / <code>Admin@123</code>
+                        </button>
+                        <button type="button" class="btn btn-outline-dark btn-sm text-start bg-white"
+                                onclick="fillLogin('gv001', 'Teacher@123')">
+                            <strong>Teacher:</strong> <code>gv001</code> / <code>Teacher@123</code>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm text-start bg-white"
+                                onclick="fillLogin('sv001', 'Student@123')">
+                            <strong>Student:</strong> <code>sv001</code> / <code>Student@123</code>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function fillLogin(username, password) {
+            document.getElementById('Username').value = username;
+            document.getElementById('Password').value = password;
+        }
+    </script>
+}

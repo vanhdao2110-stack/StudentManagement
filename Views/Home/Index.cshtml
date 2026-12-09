@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="btec-hero p-4 p-lg-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="btec-pill mb-3">CAO ĐẲNG ANH QUỐC BTEC FPT</span>
+            <h1 class="display-5 fw-bold text-dark mt-2">
+                Cổng Quản lý Đào tạo &amp; <span class="text-btec">Sinh viên BTEC</span>
+            </h1>
+            <p class="fs-5 text-secondary mt-3 mb-4">
+                Nền tảng quản lý học tập trực tuyến dành cho <strong>Quản trị viên (Admin)</strong>,
+                <strong>Giảng viên (Teacher)</strong> và <strong>Sinh viên (Student)</strong> — hỗ trợ quản lý hồ sơ,
+                nhập xuất danh sách CSV, đăng ký tín chỉ và theo dõi điểm số chuẩn Anh Quốc.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-4 fw-semibold">
+                    Đăng nhập hệ thống
+                </a>
+                <a href="#roles-section" class="btn btn-outline-primary btn-lg px-4 fw-semibold">
+                    Khám phá phân hệ
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card card-clean p-4 border-0 shadow-sm">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="fw-bold text-btec fs-5">BTEC FPT Highlights</span>
+                    <span class="badge bg-btec text-white">2026</span>
+                </div>
+                <div class="row g-3 text-center">
+                    <div class="col-6">
+                        <div class="p-3 rounded bg-btec-soft">
+                            <div class="fs-3 fw-bold text-btec">2 Năm</div>
+                            <div class="small text-secondary">Đào tạo chuẩn Pearson</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded bg-btec-soft">
+                            <div class="fs-3 fw-bold text-btec">98%</div>
+                            <div class="small text-secondary">Sinh viên có việc làm</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded bg-btec-soft">
+                            <div class="fs-3 fw-bold text-btec">3 Vai trò</div>
+                            <div class="small text-secondary">Admin &bull; Teacher &bull; Student</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded bg-btec-soft">
+                            <div class="fs-3 fw-bold text-btec">CSV</div>
+                            <div class="small text-secondary">Nhập / Xuất dữ liệu nhanh</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="roles-section" class="mb-5">
+    <div class="text-center mb-4">
+        <span class="text-btec fw-bold small text-uppercase">Hệ sinh thái đào tạo</span>
+        <h2 class="fw-bold mt-1">3 Phân hệ Chức năng Chính</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card stat-card h-100 p-3">
+                <div class="card-body">
+                    <span class="badge bg-btec text-white mb-2">Admin</span>
+                    <h5 class="card-title fw-bold">Phòng Đào tạo &amp; Quản trị</h5>
+                    <p class="card-text text-muted">
+                        Quản lý toàn diện Sinh viên, Giảng viên, Khoa, Môn học, Ghi danh lớp học phần và Nhập/Xuất file CSV sinh viên hàng loạt.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100 p-3">
+                <div class="card-body">
+                    <span class="badge bg-dark text-white mb-2">Teacher</span>
+                    <h5 class="card-title fw-bold">Giảng viên BTEC</h5>
+                    <p class="card-text text-muted">
+                        Theo dõi các lớp học phần được phân công, chấm điểm giữa kỳ / cuối kỳ, tự động quy đổi điểm chữ và xuất bảng điểm CSV.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100 p-3">
+                <div class="card-body">
+                    <span class="badge bg-btec-soft text-btec border border-warning mb-2">Student</span>
+                    <h5 class="card-title fw-bold">Sinh viên BTEC</h5>
+                    <p class="card-text text-muted">
+                        Đăng ký / hủy học phần trực tuyến, tra cứu bảng điểm cá nhân, GPA hệ 10 &amp; hệ 4 và tải bảng điểm CSV.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card card-clean p-4 bg-btec-soft border-0">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <h4 class="fw-bold mb-1">Chuyên ngành đào tạo nổi bật tại BTEC FPT</h4>
+            <p class="text-secondary mb-0">
+                Công nghệ thông tin &bull; Quản trị kinh doanh &bull; Thiết kế đồ họa &amp; Ngoại ngữ ứng dụng
+            </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary fw-semibold px-4">
+                Truy cập Cổng thông tin
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,129 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển Admin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Bảng điều khiển Quản trị viên</h2>
+        <p class="text-muted mb-0">Tổng quan dữ liệu đào tạo toàn hệ thống</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="CreateStudent" class="btn btn-primary">+ Thêm sinh viên</a>
+        <a asp-action="CreateCourse" class="btn btn-outline-primary">+ Thêm môn học</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Sinh viên</div>
+            <div class="fs-2 fw-bold text-primary">@Model.TotalStudents</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Giảng viên</div>
+            <div class="fs-2 fw-bold text-success">@Model.TotalTeachers</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Khoa</div>
+            <div class="fs-2 fw-bold text-warning">@Model.TotalDepartments</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Môn học</div>
+            <div class="fs-2 fw-bold text-info">@Model.TotalCourses</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Lượt ghi danh</div>
+            <div class="fs-2 fw-bold text-secondary">@Model.TotalEnrollments</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card stat-card p-3 text-center">
+            <div class="text-muted small">Điểm TB hệ 10</div>
+            <div class="fs-2 fw-bold text-danger">@(Model.SystemAverageScore?.ToString("0.00") ?? "-")</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card card-clean h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <span class="fw-bold">Môn học gần đây</span>
+                <a asp-action="Courses" class="btn btn-sm btn-outline-secondary">Xem tất cả</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Tên môn học</th>
+                            <th>Giảng viên</th>
+                            <th>Sĩ số</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.RecentCourses)
+                        {
+                            <tr>
+                                <td><span class="badge bg-light text-dark border">@c.CourseCode</span></td>
+                                <td>@c.Name</td>
+                                <td>@c.Teacher.AppUser.FullName</td>
+                                <td>@c.Enrollments.Count / @c.MaxStudents</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card card-clean h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <span class="fw-bold">Ghi danh mới nhất</span>
+                <a asp-action="Enrollments" class="btn btn-sm btn-outline-secondary">Xem tất cả</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Sinh viên</th>
+                            <th>Môn học</th>
+                            <th>Điểm TB</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model.RecentEnrollments)
+                        {
+                            <tr>
+                                <td>@e.Student.StudentCode - @e.Student.AppUser.FullName</td>
+                                <td>@e.Course.CourseCode</td>
+                                <td>@(e.TotalScore?.ToString("0.00") ?? "-")</td>
+                                <td>
+                                    @if (e.Status == EnrollmentStatus.Completed)
+                                    {
+                                        <span class="badge bg-success">Đã có điểm (@e.LetterGrade)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Đang học</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

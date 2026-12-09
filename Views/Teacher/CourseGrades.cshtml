@@ -1,0 +1,100 @@
+@model CourseGradesViewModel
+@{
+    ViewData["Title"] = $"Nhập điểm - {Model.Course.Name}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <span class="badge bg-primary mb-1">@Model.Course.CourseCode</span>
+        <h2 class="fw-bold mb-1">@Model.Course.Name</h2>
+        <p class="text-muted mb-0">
+            @Model.Course.Semester &bull; @Model.Course.Credits tín chỉ &bull;
+            Công thức: <strong>40% Giữa kỳ + 60% Cuối kỳ</strong>
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="ExportCourseGradesCsv" asp-route-id="@Model.Course.Id" class="btn btn-outline-primary">Xuất CSV điểm</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách môn</a>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <form asp-action="SaveGrades" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="courseId" value="@Model.Course.Id" />
+
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã SV</th>
+                        <th>Họ và tên</th>
+                        <th>Lớp</th>
+                        <th style="width: 140px;">Giữa kỳ (40%)</th>
+                        <th style="width: 140px;">Cuối kỳ (60%)</th>
+                        <th>Tổng kết</th>
+                        <th>Điểm chữ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Items.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Chưa có sinh viên nào đăng ký môn học này.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @for (var i = 0; i < Model.Items.Count; i++)
+                        {
+                            var item = Model.Items[i];
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td>
+                                    <code>@item.StudentCode</code>
+                                    <input type="hidden" name="items[@i].EnrollmentId" value="@item.EnrollmentId" />
+                                    <input type="hidden" name="items[@i].StudentCode" value="@item.StudentCode" />
+                                    <input type="hidden" name="items[@i].StudentName" value="@item.StudentName" />
+                                    <input type="hidden" name="items[@i].ClassName" value="@item.ClassName" />
+                                </td>
+                                <td class="fw-semibold">@item.StudentName</td>
+                                <td>@item.ClassName</td>
+                                <td>
+                                    <input type="number" step="0.1" min="0" max="10"
+                                           name="items[@i].MidtermScore"
+                                           value="@item.MidtermScore?.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                           class="form-control form-control-sm" placeholder="0 - 10" />
+                                </td>
+                                <td>
+                                    <input type="number" step="0.1" min="0" max="10"
+                                           name="items[@i].FinalScore"
+                                           value="@item.FinalScore?.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                           class="form-control form-control-sm" placeholder="0 - 10" />
+                                </td>
+                                <td class="fw-bold">@(item.TotalScore?.ToString("0.00") ?? "-")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.LetterGrade))
+                                    {
+                                        <span class="badge @(item.LetterGrade == "F" ? "bg-danger" : "bg-success")">@item.LetterGrade</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Chưa đủ điểm</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.Items.Any())
+        {
+            <div class="card-footer bg-white d-flex justify-content-end py-3">
+                <button type="submit" class="btn btn-primary px-4">Lưu bảng điểm</button>
+            </div>
+        }
+    </form>
+</div>

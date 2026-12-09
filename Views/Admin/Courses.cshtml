@@ -1,0 +1,73 @@
+@model List<Course>
+@{
+    ViewData["Title"] = "Quản lý Môn học";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Quản lý Môn học</h2>
+    <a asp-action="CreateCourse" class="btn btn-primary">+ Thêm môn học</a>
+</div>
+
+<div class="card card-clean mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-9">
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Tìm theo mã môn, tên môn, học kỳ..." />
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-outline-primary flex-grow-1">Tìm kiếm</button>
+                <a asp-action="Courses" class="btn btn-outline-secondary">Đặt lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Mã môn</th>
+                    <th>Tên môn học</th>
+                    <th>Tín chỉ</th>
+                    <th>Học kỳ</th>
+                    <th>Khoa</th>
+                    <th>Giảng viên</th>
+                    <th>Sĩ số</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">Chưa có môn học nào.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td><code>@c.CourseCode</code></td>
+                            <td class="fw-semibold">@c.Name</td>
+                            <td>@c.Credits</td>
+                            <td>@c.Semester</td>
+                            <td>@c.Department.Name</td>
+                            <td>@c.Teacher.AppUser.FullName</td>
+                            <td><span class="badge bg-secondary">@c.Enrollments.Count / @c.MaxStudents</span></td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="EditCourse" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                                <form asp-action="DeleteCourse" asp-route-id="@c.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Xóa môn học @c.Name?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

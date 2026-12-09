@@ -1,0 +1,118 @@
+@model List<Enrollment>
+@{
+    ViewData["Title"] = "Quản lý Ghi danh";
+    var courses = ViewBag.Courses as List<SelectListItem> ?? new List<SelectListItem>();
+    var students = ViewBag.Students as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Quản lý Ghi danh học phần</h2>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card card-clean h-100">
+            <div class="card-header bg-white fw-bold py-3">Ghi danh sinh viên vào môn học</div>
+            <div class="card-body">
+                <form asp-action="AssignEnrollment" method="post" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Sinh viên</label>
+                        <select name="StudentId" asp-items="students" class="form-select" required></select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Môn học</label>
+                        <select name="CourseId" asp-items="courses" class="form-select" required></select>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">+ Ghi danh</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card card-clean h-100">
+            <div class="card-header bg-white fw-bold py-3">Lọc theo môn học</div>
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Chọn môn học</label>
+                        <select name="courseId" class="form-select">
+                            <option value="">-- Tất cả môn học --</option>
+                            @foreach (var c in courses)
+                            {
+                                <option value="@c.Value" selected="@c.Selected">@c.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-outline-primary">Lọc danh sách</button>
+                        <a asp-action="Enrollments" class="btn btn-outline-secondary">Xem tất cả</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Mã SV</th>
+                    <th>Sinh viên</th>
+                    <th>Môn học</th>
+                    <th>Giảng viên</th>
+                    <th>Giữa kỳ</th>
+                    <th>Cuối kỳ</th>
+                    <th>Tổng kết</th>
+                    <th>Điểm chữ</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">Chưa có lượt ghi danh nào.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var e in Model)
+                    {
+                        <tr>
+                            <td><code>@e.Student.StudentCode</code></td>
+                            <td class="fw-semibold">@e.Student.AppUser.FullName</td>
+                            <td>@e.Course.CourseCode - @e.Course.Name</td>
+                            <td>@e.Course.Teacher.AppUser.FullName</td>
+                            <td>@(e.MidtermScore?.ToString("0.0") ?? "-")</td>
+                            <td>@(e.FinalScore?.ToString("0.0") ?? "-")</td>
+                            <td class="fw-bold">@(e.TotalScore?.ToString("0.00") ?? "-")</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(e.LetterGrade))
+                                {
+                                    <span class="badge @(e.LetterGrade == "F" ? "bg-danger" : "bg-success")">@e.LetterGrade</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Chưa chấm</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <form asp-action="RemoveEnrollment" asp-route-id="@e.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Hủy ghi danh của @e.Student.AppUser.FullName khỏi môn @e.Course.Name?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Hủy</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

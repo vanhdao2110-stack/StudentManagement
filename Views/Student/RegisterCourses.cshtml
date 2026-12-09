@@ -1,0 +1,95 @@
+@model List<CourseCatalogItemViewModel>
+@{
+    ViewData["Title"] = "Đăng ký môn học";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Đăng ký môn học</h2>
+        <p class="text-muted mb-0">Chọn môn học mở trong học kỳ để đăng ký hoặc hủy môn chưa có điểm</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Xem bảng điểm</a>
+</div>
+
+<div class="card card-clean mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-9">
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Tìm theo mã môn hoặc tên môn..." />
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-outline-primary flex-grow-1">Tìm kiếm</button>
+                <a asp-action="RegisterCourses" class="btn btn-outline-secondary">Đặt lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card card-clean">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Mã môn</th>
+                    <th>Tên môn học</th>
+                    <th>TC</th>
+                    <th>Học kỳ</th>
+                    <th>Khoa</th>
+                    <th>Giảng viên</th>
+                    <th>Sĩ số</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var c = item.Course;
+                    var isFull = item.CurrentEnrolledCount >= c.MaxStudents;
+                    <tr>
+                        <td><code>@c.CourseCode</code></td>
+                        <td class="fw-semibold">@c.Name</td>
+                        <td>@c.Credits</td>
+                        <td>@c.Semester</td>
+                        <td>@c.Department.Name</td>
+                        <td>@c.Teacher.AppUser.FullName</td>
+                        <td>
+                            <span class="badge @(isFull ? "bg-danger" : "bg-light text-dark border")">
+                                @item.CurrentEnrolledCount / @c.MaxStudents
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            @if (item.IsAlreadyEnrolled)
+                            {
+                                if (item.CanDrop && item.EnrollmentId.HasValue)
+                                {
+                                    <form asp-action="Drop" method="post" class="d-inline"
+                                          onsubmit="return confirm('Hủy đăng ký môn @c.Name?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="enrollmentId" value="@item.EnrollmentId.Value" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Hủy đăng ký</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Đã đăng ký (có điểm)</span>
+                                }
+                            }
+                            else if (isFull)
+                            {
+                                <button type="button" class="btn btn-sm btn-secondary" disabled>Đã đầy</button>
+                            }
+                            else
+                            {
+                                <form asp-action="Enroll" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="courseId" value="@c.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Đăng ký</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

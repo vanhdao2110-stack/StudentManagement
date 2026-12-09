@@ -1,0 +1,171 @@
+:root {
+  --btec-orange: #f37021;
+  --btec-orange-dark: #d95b10;
+  --btec-orange-light: #fff3eb;
+  --btec-navy: #1f2937;
+  --btec-border: #e9ecef;
+}
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: #212529;
+  margin-bottom: 64px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.text-btec,
+.text-primary {
+  color: var(--btec-orange) !important;
+}
+
+.bg-btec {
+  background-color: var(--btec-orange) !important;
+}
+
+.bg-btec-soft {
+  background-color: var(--btec-orange-light) !important;
+}
+
+.btn-primary {
+  background-color: var(--btec-orange);
+  border-color: var(--btec-orange);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--btec-orange-dark) !important;
+  border-color: var(--btec-orange-dark) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-primary {
+  color: var(--btec-orange);
+  border-color: var(--btec-orange);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+  background-color: var(--btec-orange) !important;
+  border-color: var(--btec-orange) !important;
+  color: #ffffff !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--btec-orange);
+  box-shadow: 0 0 0 0.2rem rgba(243, 112, 33, 0.2);
+}
+
+/* BTEC FPT Topbar & Navbar */
+.btec-topbar {
+  background-color: var(--btec-orange);
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.btec-navbar {
+  background-color: #ffffff;
+  border-bottom: 3px solid var(--btec-orange);
+}
+
+.btec-navbar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--btec-orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btec-logo-mark {
+  background-color: var(--btec-orange);
+  color: #ffffff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.btec-navbar .nav-link {
+  color: var(--btec-navy);
+  font-weight: 600;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.btec-navbar .nav-link:hover {
+  color: var(--btec-orange);
+  background-color: var(--btec-orange-light);
+}
+
+/* Hero Banner (BTEC FPT style) */
+.btec-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #fff4ec 65%, #ffe6d5 100%);
+  border: 1px solid #ffd8bf;
+  border-radius: 18px;
+}
+
+.btec-pill {
+  display: inline-block;
+  background-color: var(--btec-orange-light);
+  color: var(--btec-orange-dark);
+  border: 1px solid #ffd0b0;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.stat-card {
+  border: 1px solid var(--btec-border);
+  border-top: 3px solid var(--btec-orange);
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(243, 112, 33, 0.12);
+}
+
+.card-clean {
+  border: 1px solid var(--btec-border);
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.table th {
+  font-weight: 600;
+  color: #374151;
+  background-color: #fff8f3;
+  border-bottom: 2px solid #ffd8bf;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 54px;
+  background-color: #ffffff;
+  border-top: 2px solid var(--btec-orange-light);
+}
